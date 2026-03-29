@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Overlapping Image Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        .container {
+            position: relative;
+            width: 400px;
+            height: 300px;
+        }
+
+        img {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+        }
+
+        /* Initial positions */
+        #img1 { top: 20px; left: 20px; }
+        #img2 { top: 60px; left: 80px; }
+        #img3 { top: 100px; left: 140px; }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        // Global variable
+        var topIndex = 1;
+
+        function bringToFront(img) {
+            // Increase z-index
+            img.style.zIndex = ++topIndex;
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <h2>Overlapping Image Gallery</h2>
+
+    <div class="container">
+        <img src="biryani.jpg" id="img1" onclick="bringToFront(this)">
+        <img src="burger.jpeg" id="img2" onclick="bringToFront(this)">
+        <img src="pizza.jpeg" id="img3" onclick="bringToFront(this)">
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        Name: P Girish Kumar | Reg No: 24BDS0007
+    </footer>
+
+</body>
+</html>

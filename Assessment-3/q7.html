@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Print Numbers</title>
+
+    <script>
+        function printNumbers() {
+
+            // Get input
+            var n = document.getElementById("num").value;
+
+            var i = 1; // Counter initialization
+            var output = "";
+
+            // While loop
+            while (i <= n) {
+                output += i + " ";
+                i++; // Increment
+            }
+
+            // Display output
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Print Numbers from 1 to N</h2>
+
+    <!-- Input -->
+    <input type="text" id="num" placeholder="Enter N">
+
+    <!-- Button -->
+    <button onclick="printNumbers()">Print</button>
+
+    <!-- Output -->
+    <p id="result"></p>
+
+    <!-- Footer -->
+    <footer>
+        Name: P Girish Kumar | Reg No: 24BDS0007
+    </footer>
+
+</body>
+</html>

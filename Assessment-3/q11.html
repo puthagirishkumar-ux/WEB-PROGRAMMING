@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Interest</title>
+
+    <script>
+        // Function to calculate Simple Interest
+        function calculateSI() {
+
+            var p = document.getElementById("p").value;
+            var r = document.getElementById("r").value;
+            var t = document.getElementById("t").value;
+
+            // Convert to numbers
+            p = parseFloat(p);
+            r = parseFloat(r);
+            t = parseFloat(t);
+
+            // Validation
+            if (isNaN(p) || isNaN(r) || isNaN(t)) {
+                document.getElementById("result").innerHTML = "Please enter all values";
+                return;
+            }
+
+            // SI formula
+            var si = (p * r * t) / 100;
+
+            // Display result
+            document.getElementById("result").innerHTML = "Simple Interest: " + si;
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Simple Interest Calculator</h2>
+
+    Principal: <input type="number" id="p"><br>
+    Rate: <input type="number" id="r"><br>
+    Time: <input type="number" id="t"><br><br>
+
+    <button onclick="calculateSI()">Calculate</button>
+
+    <p id="result"></p>
+
+    <!-- Footer -->
+    <footer>
+        Name: P Girish Kumar | Reg No: 24BDS0007
+    </footer>
+
+</body>
+</html>

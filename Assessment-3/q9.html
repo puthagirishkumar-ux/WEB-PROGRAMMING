@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Radio Button Selection</title>
+
+    <script>
+        function showSelected() {
+
+            var colors = document.getElementsByName("color");
+            var selected = "";
+
+            // Loop through radio buttons
+            for (var i = 0; i < colors.length; i++) {
+                if (colors[i].checked) {
+                    selected = colors[i].value;
+
+                    // Change background color
+                    document.body.style.backgroundColor = selected.toLowerCase();
+                }
+            }
+
+            // Display selected value
+            document.getElementById("result").innerHTML = "Selected Color: " + selected;
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 12px;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Select a Color</h2>
+
+    <!-- Radio Buttons -->
+    <input type="radio" name="color" value="Red"> Red<br>
+    <input type="radio" name="color" value="Green"> Green<br>
+    <input type="radio" name="color" value="Blue"> Blue<br>
+
+    <!-- Button -->
+    <button onclick="showSelected()">Show Selected</button>
+
+    <!-- Output -->
+    <p id="result"></p>
+
+    <!-- Footer -->
+    <footer>
+        Name: P Girish Kumar | Reg No: 24BDS0007
+    </footer>
+
+</body>
+</html>

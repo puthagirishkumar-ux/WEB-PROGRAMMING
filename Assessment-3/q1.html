@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hello World</title>
+
+    <script>
+        // Function to display message
+        function showMessage() {
+            var msg = "Hello, world!"; // variable
+            document.getElementById("demo").outerHTML = "<h2>" + msg + "</h2>";
+        }
+    </script>
+
+    <style>
+        /* Footer styling */
+        footer {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Button -->
+    <button onclick="showMessage()">Click Me</button>
+
+    <!-- Output -->
+    <p id="demo"></p>
+
+    <!-- Footer -->
+    <footer>
+        Name: P Girish Kumar | Reg No: 24BDS0007
+    </footer>
+
+</body>
+</html>

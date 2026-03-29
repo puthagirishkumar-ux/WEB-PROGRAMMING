@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkbox Selection</title>
+
+    <script>
+        function showSelected() {
+
+            var subjects = document.getElementsByName("sub");
+            var selectedList = []; // array
+            var count = 0; // counter
+
+            // Loop through checkboxes
+            for (var i = 0; i < subjects.length; i++) {
+                if (subjects[i].checked) {
+                    selectedList.push(subjects[i].value); // add to array
+                    count++;
+                }
+            }
+
+            // Display result
+            document.getElementById("result").innerHTML =
+                "Selected Subjects: " + selectedList.join(", ") + "<br>" +
+                "Total Selected: " + count;
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 12px;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Select Subjects</h2>
+
+    <!-- Checkboxes -->
+    <input type="checkbox" name="sub" value="Math"> Math<br>
+    <input type="checkbox" name="sub" value="Science"> Science<br>
+    <input type="checkbox" name="sub" value="English"> English<br>
+    <input type="checkbox" name="sub" value="Computer"> Computer<br>
+
+    <!-- Button -->
+    <button onclick="showSelected()">Show Selected</button>
+
+    <!-- Output -->
+    <p id="result"></p>
+
+    <!-- Footer -->
+    <footer>
+        Name: P Girish Kumar | Reg No: 24BDS0007
+    </footer>
+
+</body>
+</html>

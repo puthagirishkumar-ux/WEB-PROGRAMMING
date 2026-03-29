@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rectangle Area</title>
+
+    <script>
+        function calculateArea() {
+
+            // Integer values
+            var lengthValue = 10;
+            var widthValue = 5;
+
+            var area1 = lengthValue * widthValue;
+
+            // Floating point values (loose typing)
+            lengthValue = 10.5;
+            widthValue = 5.2;
+
+            var area2 = lengthValue * widthValue;
+
+            // Display result
+            document.getElementById("result").innerHTML =
+                "Area with integers: " + area1 + "<br>" +
+                "Area with floating values: " + area2;
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Rectangle Area Calculator</h2>
+
+    <button onclick="calculateArea()">Calculate Area</button>
+
+    <p id="result"></p>
+
+    <!-- Footer -->
+    <footer>
+        Name: P Girish Kumar | Reg No: 24BDS0007
+    </footer>
+
+</body>
+</html>

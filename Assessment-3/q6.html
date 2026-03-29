@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input {
+            margin: 5px;
+            padding: 8px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        // Global array
+        var students = [];
+
+        // Constructor (object)
+        function Student(name, age, dept) {
+            this.name = name;
+            this.age = age;
+            this.dept = dept;
+
+            // Object method using this
+            this.getData = function() {
+                return "<tr><td>" + this.name + "</td><td>" + this.age + "</td><td>" + this.dept + "</td></tr>";
+            };
+        }
+
+        // Function to add student
+        function addStudent(btn) {
+
+            var name = btn.form.elements["name"].value;
+            var age = btn.form.elements["age"].value;
+            var dept = btn.form.elements["dept"].value;
+
+            // Create object
+            var s = new Student(name, age, dept);
+
+            // Add to array
+            students.push(s);
+
+            displayStudents();
+
+            // Reset and focus
+            btn.form.reset();
+            btn.form.elements["name"].focus();
+        }
+
+        // Display table dynamically
+        function displayStudents() {
+
+            var output = "<table><tr><th>Name</th><th>Age</th><th>Dept</th></tr>";
+
+            for (var i = 0; i < students.length; i++) {
+                output += students[i].getData();
+            }
+
+            output += "</table>";
+
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <h2>Student Information System</h2>
+
+    <!-- Form -->
+    <form>
+        Name: <input type="text" name="name"><br>
+        Age: <input type="number" name="age"><br>
+        Department: <input type="text" name="dept"><br>
+
+        <button type="button" onclick="addStudent(this)">Add Student</button>
+    </form>
+
+    <!-- Output -->
+    <div id="result"></div>
+
+    <!-- Footer -->
+    <footer>
+        Name: P Girish Kumar | Reg No: 24BDS0007
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Order Form</title>
+
+    <script>
+        function calculateTotal() {
+
+            var items = document.querySelectorAll("input[type=checkbox]:checked");
+            var total = 0;
+
+            // for...of loop
+            for (var item of items) {
+                total += parseFloat(item.value);
+            }
+
+            document.getElementById("result").innerHTML = "Total Price: ₹" + total;
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        fieldset {
+            margin: 10px 0;
+            padding: 10px;
+        }
+
+        button {
+            padding: 8px 12px;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Product Order Form</h2>
+
+    <!-- Category 1 -->
+    <fieldset>
+        <legend>Electronics</legend>
+        <input type="checkbox" value="50000"> Laptop (₹50000)<br>
+        <input type="checkbox" value="20000"> Mobile (₹20000)<br>
+    </fieldset>
+
+    <!-- Category 2 -->
+    <fieldset>
+        <legend>Accessories</legend>
+        <input type="checkbox" value="1000"> Headphones (₹1000)<br>
+        <input type="checkbox" value="500"> Mouse (₹500)<br>
+    </fieldset>
+
+    <!-- Category 3 -->
+    <fieldset>
+        <legend>Books</legend>
+        <input type="checkbox" value="300"> Programming Book (₹300)<br>
+        <input type="checkbox" value="200"> Novel (₹200)<br>
+    </fieldset>
+
+    <!-- Button -->
+    <button onclick="calculateTotal()">Calculate Total</button>
+
+    <!-- Output -->
+    <h3 id="result"></h3>
+
+    <!-- Footer -->
+    <footer>
+        Name: P Girish Kumar | Reg No: 24BDS0007
+    </footer>
+
+</body>
+</html>
